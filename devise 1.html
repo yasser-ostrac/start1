@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Conversion de devise</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f2f2f2;
+    }
+    .container {
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #fff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    label {
+      display: block;
+      margin-bottom: 10px;
+    }
+    input[type="number"], select {
+      width: 100%;
+      height: 40px;
+      margin-bottom: 20px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      width: 100%;
+      height: 40px;
+      background-color: #4CAF50;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #3e8e41;
+    }
+    #resultat {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Conversion de Devise</h1>
+    <label>Montant:
+      <input id="montant" type="number" placeholder="Montant">
+    </label>
+    <label>De:
+      <select id="deviseInitiale">
+        <option value="USD">USD</option>
+        <option value="EUR">EUR</option>
+        <option value="MAD">MAD</option>
+        <option value="GBP">GBP</option>
+      </select>
+    </label>
+    <label>Vers:
+      <select id="deviseCible">
+        <option value="USD">USD</option>
+        <option value="EUR">EUR</option>
+        <option value="MAD">MAD</option>
+        <option value="GBP">GBP</option>
+      </select>
+    </label>
+    <button onclick="convertir()">Convertir</button>
+    <p id="resultat"></p>
+  </div>
+
+  <script>
+    // Données de conversion (exemple)
+    const tauxDeChange = {
+      USD: { EUR: 0.88, MAD: 9.92, GBP: 0.76 },
+      EUR: { USD: 1.14, MAD: 11.26, GBP: 0.86 },
+      MAD: { USD: 0.10, EUR: 0.089, GBP: 0.076 },
+      GBP: { USD: 1.32, EUR: 1.16, MAD: 13.14 }
+    };
+
+    // Fonction de conversion
+    function convertir() {
+      const montant = parseFloat(document.getElementById('montant').value);
+      const deviseInitiale = document.getElementById('deviseInitiale').value;
+      const deviseCible = document.getElementById('deviseCible').value;
+
+      if (isNaN(montant) || montant <= 0) {
+        alert('Montant invalide');
+        return;
+      }
+
+      if (deviseInitiale === deviseCible) {
+        alert('Choisissez une devise cible différente');
+        return;
+      }
+
+      const taux = tauxDeChange[deviseInitiale][deviseCible];
+      const resultat = montant * taux;
+
+      document.getElementById('resultat').innerText =
+        `${montant} ${deviseInitiale} = ${resultat.toFixed(2)} ${deviseCible}`;
+    }
+  </script>
+</body>
+</html>
